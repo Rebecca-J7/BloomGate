@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Door Opener",
+  title: "BloomGate",
   description: "A garden of opportunities",
 };
 
