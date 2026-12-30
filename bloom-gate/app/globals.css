@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #122936;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  padding: 31px 30px 30px;
+  background: #fff;
+}
+
+.topbar {
+  height: 54px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.topbar h1 {
+  margin: 5px 0 0;
+  color: #153342;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.outline-button,
+.plant-button {
+  height: 42px;
+  border-radius: 22px;
+  cursor: pointer;
+  border: 1px solid #0b4a42;
+  background: #fff;
+  font-size: 14px;
+  padding: 0 19px;
+}
+
+.plant-button {
+  min-width: 116px;
+  border-color: #375d54;
+  background: #375d54;
+  color: #fff;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.plant-button span {
+  margin-right: 5px;
+  font-size: 19px;
+  font-weight: 300;
+}
+
+.subtitle {
+  margin: 5px 0 27px;
+  color: #153342;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.subtitle span {
+  margin: 0 2px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.06fr) minmax(340px, 1fr);
+  gap: 24px;
+  height: calc(100vh - 140px);
+  min-height: 595px;
+}
+
+.garden-card,
+.details-card,
+.list-card {
+  position: relative;
+  border: 1px solid #e2e4e4;
+  border-radius: 23px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.garden-card {
+  background: #edf1ef;
+}
+
+.garden-bed {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 39px;
+  background: #7a5739;
+  border-radius: 0 0 22px 22px;
+  z-index: 3;
+}
+
+.garden-plants {
+  position: absolute;
+  inset: 0 0 38px;
+}
+
+.plant {
+  position: absolute;
+  width: 170px;
+  height: 340px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.plant-0 { left: 8.2%; bottom: 32px; }
+.plant-1 { left: 28.2%; bottom: 32px; height: 286px; width: 150px; }
+.plant-2 { left: 48.2%; bottom: 32px; height: 235px; width: 140px; }
+.plant-3 { left: 66.5%; bottom: 32px; height: 160px; width: 130px; }
+.plant-4 { left: 82.8%; bottom: 32px; height: 116px; width: 130px; }
+
+.plant-label {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 175px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #143342;
+  line-height: 17px;
+  z-index: 4;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 14px;
+}
+
+.plant-label strong {
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.plant-label span {
+  font-size: 14px;
+}
+
+.stem {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 7px;
+  height: 105px;
+  transform: translateX(-50%);
+  background: #326040;
+  z-index: 2;
+}
+
+.plant-0 .stem { height: 212px; }
+.plant-1 .stem { height: 152px; }
+.plant-2 .stem { height: 100px; }
+.plant-3 .stem { height: 55px; }
+.plant-4 .stem { height: 55px; }
+
+.flower {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 42px 18px 42px 38px;
+  z-index: 5;
+  transition: transform 160ms ease;
+}
+
+.plant:hover .flower,
+.plant.selected .flower {
+  transform: translateX(-50%) scale(1.04);
+}
+
+.plant-0 .flower { bottom: 196px; width: 76px; height: 76px; }
+.plant-1 .flower { bottom: 134px; width: 67px; height: 67px; }
+.plant-2 .flower { bottom: 85px; width: 67px; height: 67px; }
+.plant-3 .flower { bottom: 42px; width: 69px; height: 69px; }
+.plant-4 .flower { bottom: 42px; width: 70px; height: 70px; }
+
+.flower-orange { background: #bf5428; }
+.flower-pink { background: #ca2d80; }
+.flower-purple { background: #4a43de; }
+.flower-olive { background: #6b7028; }
+.flower-gray { background: #aaa9a8; }
+
+.flower-highlight {
+  position: absolute;
+  left: 16px;
+  top: 11px;
+  width: 38px;
+  height: 44px;
+  border-radius: 19px 8px 15px 8px;
+}
+
+.flower-orange .flower-highlight { background: #dda765; }
+.flower-pink .flower-highlight { background: #e48bd1; }
+.flower-purple .flower-highlight { background: #7163d9; }
+.flower-olive .flower-highlight { background: #bacb42; }
+.flower-gray .flower-highlight { background: #ededed; }
+
+.plant-0 .plant-label { top: 6px; }
+.plant-1 .plant-label { top: 0; }
+.plant-2 .plant-label { top: -32px; }
+.plant-3 .plant-label { top: -22px; }
+.plant-4 .plant-label { top: -22px; }
+
+.command-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: 524px;
+  height: 44px;
+  border-radius: 12px;
+  background: #292e30;
+  color: #9da3a6;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.plus-button,
+.mic-button,
+.sound-button {
+  border: 0;
+  background: transparent;
+  color: #aeb4b6;
+  cursor: pointer;
+}
+
+.plus-button {
+  width: 44px;
+  font-size: 26px;
+  font-weight: 300;
+  border-right: 1px solid #3a3f41;
+  height: 22px;
+  line-height: 18px;
+}
+
+.command-placeholder {
+  flex: 1;
+  padding-left: 14px;
+  font-size: 15px;
+}
+
+.mic-button,
+.sound-button {
+  width: 36px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.mic-button svg,
+.sound-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #c1c5c6;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.details-card {
+  padding: 25px 24px;
+  background: #f1f3f2;
+  border-color: #e1e5e3;
+  border-radius: 0 0 22px 22px;
+  border-top: 0;
+}
+
+.deadline {
+  margin: 0 0 12px;
+  color: #c33214;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.details-card h2 {
+  margin: 0 0 14px;
+  color: #153342;
+  font-size: 23px;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+}
+
+.description {
+  margin: 0 0 18px;
+  color: #153342;
+  font-size: 16px;
+  line-height: 25px;
+  max-width: 440px;
+}
+
+.match-box {
+  min-height: 61px;
+  padding: 10px 12px;
+  border: 1px solid #dfe3e2;
+  border-radius: 9px;
+  background: #fff;
+  color: #153342;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.match-box strong {
+  font-weight: 800;
+}
+
+.counts {
+  margin: 18px 0 14px;
+  color: #153342;
+  font-size: 14px;
+}
+
+.save-button,
+.applied-button {
+  width: 100%;
+  height: 43px;
+  border-radius: 10px;
+  border: 1px solid #0c4f3f;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.save-button {
+  margin-bottom: 9px;
+  background: #375d54;
+  color: #fff;
+}
+
+.save-button.active {
+  background: #25483f;
+}
+
+.applied-button {
+  background: #fff;
+  color: #b44d3a;
+}
+
+.applied-button.active {
+  background: #e8edea;
+  color: #375d54;
+}
+
+.list-card {
+  padding: 12px;
+  background: #edf1ef;
+}
+
+.list-row {
+  width: 100%;
+  height: 74px;
+  border: 0;
+  border-bottom: 1px solid #dde3df;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  padding: 0 14px;
+}
+
+.list-row strong,
+.list-row small {
+  display: block;
+}
+
+.list-row small {
+  margin-top: 4px;
+  color: #5d6d73;
+}
+
+.list-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px 7px 15px 12px;
+}
+
+.dot-orange { background: #bf5428; }
+.dot-pink { background: #ca2d80; }
+.dot-purple { background: #4a43de; }
+.dot-olive { background: #6b7028; }
+.dot-gray { background: #aaa9a8; }
+
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 20px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .garden-card,
+  .list-card {
+    height: 600px;
+  }
+
+  .details-card {
+    min-height: 360px;
+  }
+
+  .command-bar {
+    width: min(524px, calc(100% - 24px));
+  }
+}
